@@ -1,6 +1,7 @@
 defmodule PhoenixTutorialApp.Catalog.Product do
   use Ecto.Schema
   import Ecto.Changeset
+  alias PhoenixTutorialApp.Catalog.Category
 
   schema "products" do
     field :title, :string
@@ -8,6 +9,7 @@ defmodule PhoenixTutorialApp.Catalog.Product do
     field :price, :decimal
     field :views, :integer
 
+    many_to_many :categories, Category, join_through: "product_categories", on_replace: :delete
     timestamps(type: :utc_datetime)
   end
 
